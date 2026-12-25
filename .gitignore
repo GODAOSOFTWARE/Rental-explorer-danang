@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Rust build artifacts (keeps repository tiny and within GitHub push limits)
+target/
+backend-rust/target/
+backend-rust/bin/
+**/*.rs.bk
+*.rlib
+*.rmeta
+*.so
+*.a
+*.d

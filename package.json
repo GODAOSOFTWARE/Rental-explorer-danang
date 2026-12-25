@@ -1,0 +1,39 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && sh backend-rust/run.sh",
+    "build": "vite build && PATH=\"$HOME/.cargo/bin:$PATH\" CARGO_TARGET_DIR=/tmp/le-am-rust-target cargo build --release --manifest-path backend-rust/Cargo.toml && mkdir -p backend-rust/bin && cp /tmp/le-am-rust-target/release/le-am-backend backend-rust/bin/le-am-backend.tmp && mv -f backend-rust/bin/le-am-backend.tmp backend-rust/bin/le-am-backend",
+    "start": "sh backend-rust/run.sh",
+    "preview": "vite preview",
+    "clean": "rm -rf dist backend-rust/target",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "firebase": "^13.5.1",
+    "lucide-react": "^0.546.0",
+    "maplibre-gl": "^6.23.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "three": "^0.188.0",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

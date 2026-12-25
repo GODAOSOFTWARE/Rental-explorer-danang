@@ -1,0 +1,6 @@
+{
+  "name": "Lê Am Residence — 3D Аренда в Дананге",
+  "description": "Интерактивное 3D-приложение для выбора и бронирования квартир в Дананге (ул. Lê Am, 178) и кабинет управления объектом для собственников в реальном времени.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leam178.vn/sitemap.xml

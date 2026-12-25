@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "PlatformUser": {
+      "title": "PlatformUser",
+      "description": "Public account metadata without raw email/phone PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authProvider": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "vk", "facebook", "instagram", "threads"] },
+        "baseRole": { "type": "string", "enum": ["user", "admin"] },
+        "language": { "type": "string", "enum": ["ru", "en", "vi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "authProvider", "baseRole", "language", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII record readable only by owner UID or verified admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "visaType": { "type": "string", "enum": ["evisa_90", "tourist_45", "business_dn", "trc", "work_permit", "citizen", "other"] },
+        "birthDate": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "telegram": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "preferredCurrency": { "type": "string", "enum": ["rub", "vnd", "usd"] },
+        "note": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "socials": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "updatedAt"]
+    },
+    "CharacterProfile": {
+      "title": "CharacterProfile",
+      "description": "Public 3D resident/guest character appearance linked to a Firebase user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nationality": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "apartmentCode": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "skinTone": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "hairColor": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "outfitColor": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "hairStyle": { "type": "string", "enum": ["short", "long", "bob", "cap"] },
+        "accessory": { "type": "string", "enum": ["none", "glasses", "tote"] },
+        "language": { "type": "string", "enum": ["ru", "en", "vi"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "nationality", "skinTone", "hairColor", "outfitColor", "hairStyle", "accessory", "language", "updatedAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Property-owner legal entity / landlord organization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "legalName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "taxCode": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUserId", "name", "legalName", "city", "status", "createdAt"]
+    },
+    "CompanyEmployee": {
+      "title": "CompanyEmployee",
+      "description": "Organization staff RBAC membership record.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["owner", "representative", "support"] },
+        "scope": { "type": "string", "enum": ["all", "buildings", "apartments", "tickets"] },
+        "status": { "type": "string", "enum": ["active", "invited", "revoked"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "userId", "role", "scope", "status", "addedAt"]
+    },
+    "Building": {
+      "title": "Building",
+      "description": "Residential building / house asset with optional 3D GLB model URL.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "floorsCount": { "type": "number" },
+        "unitsCount": { "type": "number" },
+        "yearBuilt": { "type": "number" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "modelUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["active", "maintenance", "draft"] }
+      },
+      "required": ["id", "companyId", "ownerUserId", "name", "address", "district", "city", "floorsCount", "unitsCount", "status"]
+    },
+    "Apartment": {
+      "title": "Apartment",
+      "description": "Rentable unit with transparent utility tariffs and inspection metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buildingId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "floor": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["studio", "1br", "2br", "penthouse"] },
+        "areaSqm": { "type": "number" },
+        "priceMonthlyVnd": { "type": "number" },
+        "priceMonthlyUsd": { "type": "number" },
+        "priceNightlyUsd": { "type": "number" },
+        "depositUsd": { "type": "number" },
+        "electricRateVnd": { "type": "number" },
+        "waterRateVnd": { "type": "number" },
+        "wifiMbps": { "type": "number" },
+        "noiseLevel": { "type": "string", "enum": ["quiet", "moderate", "construction_nearby"] },
+        "status": { "type": "string", "enum": ["available", "reserved", "occupied"] },
+        "maxGuests": { "type": "number" },
+        "verifiedAt": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "viewLabel": { "type": "string", "minLength": 0, "maxLength": 120 }
+      },
+      "required": ["id", "buildingId", "companyId", "ownerUserId", "code", "floor", "title", "category", "areaSqm", "priceMonthlyVnd", "priceMonthlyUsd", "priceNightlyUsd", "depositUsd", "status", "maxGuests"]
+    },
+    "Resident": {
+      "title": "Resident",
+      "description": "Tenancy linking a user to an apartment, lease term, and payment state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buildingId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "leaseStart": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "leaseEnd": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "monthlyRentVnd": { "type": "number" },
+        "depositStatus": { "type": "string", "enum": ["paid", "pending", "refunded"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "due_soon", "overdue"] },
+        "status": { "type": "string", "enum": ["active", "ended", "pending"] }
+      },
+      "required": ["userId", "companyId", "buildingId", "apartmentId", "apartmentCode", "leaseStart", "leaseEnd", "monthlyRentVnd", "depositStatus", "paymentStatus", "status"]
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "Bilingual lease contract summary (VI/RU or VI/EN) explaining deposit, notice, and repairs.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "languagePair": { "type": "string", "enum": ["vi-ru", "vi-en"] },
+        "depositTerms": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "noticeDays": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "signed", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "companyId", "apartmentId", "languagePair", "depositTerms", "noticeDays", "status", "createdAt"]
+    },
+    "MeterReading": {
+      "title": "MeterReading",
+      "description": "Electric and water meter baseline recorded at check-in, monthly billing, or checkout.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "kind": { "type": "string", "enum": ["checkin", "monthly", "checkout"] },
+        "electricKwh": { "type": "number" },
+        "waterM3": { "type": "number" },
+        "note": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "apartmentId", "apartmentCode", "kind", "electricKwh", "waterM3", "recordedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Apartment date reservation created by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apartmentCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "guestEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "guestPhone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "checkIn": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "checkOut": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "guests": { "type": "number" },
+        "totalUsd": { "type": "number" },
+        "stayType": { "type": "string", "enum": ["daily", "monthly", "long_term"] },
+        "status": { "type": "string", "enum": ["confirmed", "awaiting_checkin", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "apartmentId", "apartmentCode", "guestName", "guestEmail", "guestPhone", "checkIn", "checkOut", "guests", "totalUsd", "status", "createdAt"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "Tenant complaint, suggestion, or maintenance request with optional VI translation.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["complaint", "suggestion", "maintenance"] },
+        "status": { "type": "string", "enum": ["new", "in_progress", "resolved"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "viTranslation": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "apartmentCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kind", "status", "title", "message", "authorName", "apartmentCode", "priority", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct message between user and residence owner.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["guest", "owner"] },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "apartmentCode": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "sender", "authorName", "text", "createdAt"]
+    },
+    "WorldPlayer": {
+      "title": "WorldPlayer",
+      "description": "Lightweight saved 3D world spawn/position snapshot (live ticks stream over Rust WebSocket).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "scene": { "type": "string", "enum": ["le_am_street", "building_cutaway", "interior_tour"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "yaw": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "scene", "x", "y", "z", "yaw", "updatedAt"]
+    },
+    "AuthProvider": {
+      "title": "AuthProvider",
+      "description": "Catalog of enabled sign-in / registration providers for dynamic UI buttons (no secrets, passwords, or tokens).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "vk", "facebook", "instagram", "threads"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "isEnabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "isEnabled", "sortOrder"]
+    },
+    "LinkedProvider": {
+      "title": "LinkedProvider",
+      "description": "Metadata linking a user account to an external auth provider or social network (never passwords or tokens).",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "vk", "facebook", "instagram", "threads"] },
+        "providerUid": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "verifiedViaOAuth": { "type": "boolean" },
+        "linkedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "providerUid", "linkedAt"]
+    },
+    "RbacPolicy": {
+      "title": "RbacPolicy",
+      "description": "Role-based access control policy matrix per system role across all 12 platform tables.",
+      "type": "object",
+      "properties": {
+        "roleId": { "type": "string", "enum": ["admin", "owner", "representative", "support", "resident"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "tablesCount": { "type": "number" },
+        "permissions": { "type": "object" }
+      },
+      "required": ["roleId", "updatedBy", "updatedAt", "tablesCount", "permissions"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Append-only security and table administration audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "enum": ["create", "update", "delete", "rbac", "export", "role"] },
+        "table": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actor", "action", "table", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlatformUser" },
+      "description": "Base account metadata (no PII) keyed by user UID."
+    },
+    "/users/{userId}/linkedProviders/{providerId}": {
+      "schema": { "$ref": "#/entities/LinkedProvider" },
+      "description": "Linked sign-in provider metadata per user (no passwords or tokens)."
+    },
+    "/authProviders/{providerId}": {
+      "schema": { "$ref": "#/entities/AuthProvider" },
+      "description": "Reference directory of authentication providers controlling dynamic login UI toggles."
+    },
+    "/userPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII (email, phone) strictly restricted to the owning user or admin."
+    },
+    "/characters/{userId}": {
+      "schema": { "$ref": "#/entities/CharacterProfile" },
+      "description": "Public 3D character avatar profiles indexed by user UID (no PII)."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "Property-owner legal entities / organizations."
+    },
+    "/companyEmployees/{employeeId}": {
+      "schema": { "$ref": "#/entities/CompanyEmployee" },
+      "description": "Organization staff membership & RBAC roles."
+    },
+    "/buildings/{buildingId}": {
+      "schema": { "$ref": "#/entities/Building" },
+      "description": "Public catalog of verified buildings and houses."
+    },
+    "/apartments/{apartmentId}": {
+      "schema": { "$ref": "#/entities/Apartment" },
+      "description": "Public catalog of rentable apartments with transparent utility tariffs."
+    },
+    "/residents/{residentId}": {
+      "schema": { "$ref": "#/entities/Resident" },
+      "description": "Tenancy records linking residents to apartments and lease periods."
+    },
+    "/contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/Contract" },
+      "description": "Bilingual lease contract summaries scoped to tenant ownerUid or admin."
+    },
+    "/meterReadings/{readingId}": {
+      "schema": { "$ref": "#/entities/MeterReading" },
+      "description": "Check-in, monthly, and checkout electric/water meter baselines."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Apartment booking records scoped to ownerUid or admin."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/Ticket" },
+      "description": "Complaints, suggestions, and maintenance tickets scoped to ownerUid or admin."
+    },
+    "/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Support chat messages scoped to thread ownerUid or admin."
+    },
+    "/worldPlayers/{userId}": {
+      "schema": { "$ref": "#/entities/WorldPlayer" },
+      "description": "Persisted 3D world avatar positions (real-time ticks run over Rust WebSocket /api/ws/world)."
+    },
+    "/rbacPolicies/{roleId}": {
+      "schema": { "$ref": "#/entities/RbacPolicy" },
+      "description": "Admin-managed RBAC permission matrix per role (5 roles × 12 managed tables)."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Append-only immutable audit log of admin CRUD, role changes, and RBAC matrix updates."
+    }
+  }
+}
