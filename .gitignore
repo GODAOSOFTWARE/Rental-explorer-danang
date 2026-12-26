@@ -4,8 +4,19 @@ dist/
 coverage/
 .DS_Store
 *.log
-.env*
+
+# Environment & local secret configs (keep only *.example templates tracked)
+.env
+.env.*
 !.env.example
+firebase-applet-config.json
+firebase-applet-config*.json
+firebase-applet-config.local.json
+!firebase-applet-config.example.json
+
+# AI Studio & local generated artifacts
+.aistudio/
+artifacts/
 
 # Rust build artifacts (keeps repository tiny and within GitHub push limits)
 target/

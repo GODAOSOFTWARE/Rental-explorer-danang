@@ -1,0 +1,28 @@
+# Конфигурация Loco-style фреймворка для продакшена (production / Cloud Run)
+logger:
+  enable: true
+  pretty_backtrace: false
+  level: info
+  format: json
+
+server:
+  binding: 0.0.0.0
+  port: 8080
+  host: ${APP_URL:-http://0.0.0.0:8080}
+  middlewares:
+    limit_payload:
+      body_limit: 65536
+    fallback:
+      enable: true
+      serve_static_dir: dist
+
+database:
+  uri: ${DATABASE_URL:-postgres://postgres:postgres@localhost:5432/haviland_prod}
+  enable_logging: false
+  auto_migrate: false
+
+auth:
+  session_ttl_secs: 604800
+  admin_session_ttl_secs: 86400
+  admin_rate_limit_max_attempts: 10
+  admin_rate_limit_window_secs: 900

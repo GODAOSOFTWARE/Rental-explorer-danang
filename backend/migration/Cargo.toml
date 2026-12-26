@@ -1,0 +1,19 @@
+[package]
+name = "haviland-migration"
+version = "2.0.0"
+edition = "2021"
+description = "SeaORM миграции БД для HAVILAND · Lê Am Residence (аналог database/migrations в Laravel)"
+publish = false
+
+[lib]
+name = "haviland_migration"
+path = "src/lib.rs"
+
+[[bin]]
+name = "haviland-migration"
+path = "src/main.rs"
+
+[dependencies]
+async-trait = "0.1"
+sea-orm-migration = { version = "1.1", features = ["runtime-tokio-rustls", "sqlx-postgres"] }
+tokio = { version = "1.43", features = ["macros", "rt-multi-thread"] }

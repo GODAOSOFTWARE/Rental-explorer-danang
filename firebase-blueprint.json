@@ -7,7 +7,7 @@
       "properties": {
         "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "authProvider": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "vk", "facebook", "instagram", "threads"] },
+        "authProvider": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "facebook"] },
         "baseRole": { "type": "string", "enum": ["user", "admin"] },
         "language": { "type": "string", "enum": ["ru", "en", "vi"] },
         "createdAt": { "type": "string", "format": "date-time" },
@@ -261,7 +261,7 @@
       "description": "Catalog of enabled sign-in / registration providers for dynamic UI buttons (no secrets, passwords, or tokens).",
       "type": "object",
       "properties": {
-        "id": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "vk", "facebook", "instagram", "threads"] },
+        "id": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "facebook"] },
         "name": { "type": "string", "minLength": 2, "maxLength": 60 },
         "isEnabled": { "type": "boolean" },
         "sortOrder": { "type": "number" },
@@ -274,7 +274,7 @@
       "description": "Metadata linking a user account to an external auth provider or social network (never passwords or tokens).",
       "type": "object",
       "properties": {
-        "providerId": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "vk", "facebook", "instagram", "threads"] },
+        "providerId": { "type": "string", "enum": ["email", "google", "apple", "telegram", "phone", "yandex", "facebook"] },
         "providerUid": { "type": "string", "minLength": 1, "maxLength": 160 },
         "displayName": { "type": "string", "minLength": 0, "maxLength": 80 },
         "username": { "type": "string", "minLength": 0, "maxLength": 80 },

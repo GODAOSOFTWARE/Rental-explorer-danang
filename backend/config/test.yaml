@@ -1,0 +1,22 @@
+# Конфигурация Loco-style фреймворка для изолированных автотестов (test)
+logger:
+  enable: false
+  pretty_backtrace: true
+  level: warn
+  format: compact
+
+server:
+  binding: 127.0.0.1
+  port: 0
+  host: http://127.0.0.1
+  middlewares:
+    limit_payload:
+      body_limit: 65536
+    fallback:
+      enable: false
+
+auth:
+  session_ttl_secs: 3600
+  admin_session_ttl_secs: 3600
+  admin_rate_limit_max_attempts: 10
+  admin_rate_limit_window_secs: 900
