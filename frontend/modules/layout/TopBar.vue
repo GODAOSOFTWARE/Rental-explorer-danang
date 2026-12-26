@@ -618,11 +618,9 @@ onUnmounted(() => {
                   <span>ВОЗМОЖНОСТИ</span>
                 </div>
                 <div class="mt-1 text-sm font-bold leading-snug text-[var(--t-ink)]">
-                  Экосистема прямой аренды без посредников
+                  Служба сопровождения русскоязычных туристов
                 </div>
-                <div class="mt-1 text-[11px] leading-relaxed text-[var(--t-muted)]">
-                  3D-карта Дананга, личные кабинеты и полная автоматизация аренды.
-                </div>
+                
               </div>
               <button
                 type="button"
@@ -703,7 +701,7 @@ onUnmounted(() => {
               <div class="flex flex-col justify-between gap-3">
                 <div>
                   <div class="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--t-muted)]">
-                    3D-КАРТА И ЦИФРОВОЙ ДВОЙНИК
+                    Для тех кто ищет комфорт
                   </div>
                   <div class="flex flex-col gap-1">
                     <button
